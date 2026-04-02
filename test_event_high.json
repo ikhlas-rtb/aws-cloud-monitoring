@@ -1,0 +1,24 @@
+{
+  "source": "aws.guardduty",
+  "detail-type": "GuardDuty Finding",
+  "detail": {
+    "id": "test-finding-002",
+    "type": "Trojan:EC2/BlackholeTraffic",
+    "severity": 8.0,
+    "title": "EC2 instance is communicating with a known C2 server",
+    "description": "EC2 instance is querying a domain name associated with a known command and control server.",
+    "region": "us-east-1",
+    "accountId": "149536469137",
+    "resource": {
+      "resourceType": "Instance",
+      "instanceDetails": {
+        "instanceId": "i-0test1234567890",
+        "networkInterfaces": [
+          {
+            "vpcId": "vpc-0e2a38146c95cf393"
+          }
+        ]
+      }
+    }
+  }
+}

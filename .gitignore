@@ -1,0 +1,21 @@
+# AWS credentials - NEVER commit these
+.env
+*.env
+credentials
+.aws/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Output files
+findings_report.json
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,24 @@
+{
+  "source": "aws.guardduty",
+  "detail-type": "GuardDuty Finding",
+  "detail": {
+    "id": "test-finding-001",
+    "type": "UnauthorizedAccess:EC2/SSHBruteForce",
+    "severity": 5.0,
+    "title": "SSH brute force attack against EC2 instance",
+    "description": "EC2 instance is being probed on port 22 by a known malicious host.",
+    "region": "us-east-1",
+    "accountId": "149536469137",
+    "resource": {
+      "resourceType": "Instance",
+      "instanceDetails": {
+        "instanceId": "i-0test1234567890",
+        "networkInterfaces": [
+          {
+            "vpcId": "vpc-0e2a38146c95cf393"
+          }
+        ]
+      }
+    }
+  }
+}

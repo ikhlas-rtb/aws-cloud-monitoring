@@ -1,0 +1,1 @@
+{"statusCode": 200, "finding_id": "test-finding-002", "severity": "HIGH", "action_taken": "ISOLATION FAILED: An error occurred (InvalidParameterValue) when calling the ModifyInstanceAttribute operation: Value (i-0test1234567890) for parameter instanceId is invalid. Expected: 'i-...'."}
