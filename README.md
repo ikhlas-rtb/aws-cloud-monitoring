@@ -5,24 +5,26 @@ Implements CIS AWS Benchmark controls and includes automated EC2 isolation for c
 
 ## Architecture
 
-```
-AWS Account Activity
-        |
-   CloudTrail (audit log of all API calls)
-        |
-   S3 Bucket (log storage with versioning)
-        |
-   CloudWatch Logs
-        |
-   Metric Filters (8 CIS Benchmark rules)
-        |
-   CloudWatch Alarms -----> SNS Topic -----> Email Alerts
-                                 |
-                          GuardDuty Findings
-                                 |
-                     guardduty_monitor.py
-                                 |
-                    Auto-isolate compromised EC2
+```mermaid
+flowchart TD
+    A[AWS Account Activity<br/>API calls, console logins, IAM, S3, EC2] --> B[CloudTrail<br/>Multi-region audit trail]
+    B --> C[(S3 Bucket<br/>Versioned log storage)]
+    B --> D[CloudWatch Logs]
+    
+    D --> E[Metric Filters<br/>8 CIS Benchmark rules]
+    E --> F[CloudWatch Alarms]
+    F --> G[SNS Topic]
+    G --> H[📧 Email Alerts]
+    
+    I[GuardDuty<br/>15-min finding frequency] --> J[guardduty_monitor.py]
+    J -->|severity >= 7| K[Auto-isolate EC2<br/>Remove from network]
+    J -->|severity 4-6| L[List & report findings]
+    
+    style A fill:#e1f5ff,stroke:#0066cc
+    style B fill:#fff4e1,stroke:#ff9900
+    style I fill:#ffe1e1,stroke:#cc0000
+    style K fill:#ffcccc,stroke:#990000
+    style H fill:#d4f4dd,stroke:#00aa00
 ```
 
 ## What Was Built
